@@ -1,10 +1,6 @@
-# CVWO Assignment Sample React App
+# Natural Intelligence Frontend
 
-This sample React app is provided to help you experiment and practice web development fundamentals.
-It shows how certain functionality can be implemented.
-However, do note that this is **far from a model example**.
-After all, we want to see how you maximise your learning in web development
-and good software development practices.
+This is the frontend of Natural Intelligence.
 
 ## Getting Started
 
@@ -69,7 +65,6 @@ Try changing some source code and see how the app changes.
 
 ## Acknowledgements
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project was bootstrapped with [CVWO Assignment Sample React App](https://github.com/CVWO/sample-react-app).
 This project uses [MUI](https://mui.com/),
-[TypewriterJS](https://github.com/tameemsafi/typewriterjs#readme),
 [ESLint](https://eslint.org/), [Prettier](https://prettier.io/).

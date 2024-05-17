@@ -1,5 +1,7 @@
 # Natural Intelligence
 
+![Logo](images/Logo.png)
+
 This repository contains both the frontend and the backend of Natural Intelligence.
 
 
@@ -12,3 +14,8 @@ Members: \
 Li Yifeng \
 Qiao Bowen
 
+## Introduction
+Natural Intelligence is an AI-powered web-forum for academic purposes.
+
+### Functionality
+![flowchart](images/Natural%20Intelligence.webp)
