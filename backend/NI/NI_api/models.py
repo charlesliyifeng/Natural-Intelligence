@@ -18,7 +18,11 @@ class Answer(models.Model):
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
     user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
-    question = models.ForeignKey(Question, on_delete = models.CASCADE, blank = False, null = False)
+    question = models.ForeignKey(Question, 
+                                 on_delete = models.CASCADE, 
+                                 related_name="answers", 
+                                 blank = False, 
+                                 null = False)
 
     def __str__(self):
         return self.body

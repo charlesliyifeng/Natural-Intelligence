@@ -5,6 +5,12 @@ class QuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "title", "body", "timestamp", "updated", "user"]
+   
+    def to_representation(self, instance: Question):
+        representation = super().to_representation(instance)
+        representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
+        representation["answers_count"] = instance.answers.count()
+        return representation
 
 
 class AnswerSerializer(serializers.ModelSerializer):
