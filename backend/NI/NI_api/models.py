@@ -6,7 +6,19 @@ class Question(models.Model):
     body = models.TextField()
     timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
     updated = models.DateTimeField(auto_now = True, blank = True)
-    user = models.ForeignKey(User, on_delete = models.CASCADE, blank = True, null = True)
+    user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
 
     def __str__(self):
         return self.title
+    
+
+class Answer(models.Model):
+    body = models.TextField()
+    accepted = models.BooleanField(default = False)
+    timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
+    updated = models.DateTimeField(auto_now = True, blank = True)
+    user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
+    question = models.ForeignKey(Question, on_delete = models.CASCADE, blank = False, null = False)
+
+    def __str__(self):
+        return self.body
