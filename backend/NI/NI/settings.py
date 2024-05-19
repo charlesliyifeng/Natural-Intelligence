@@ -42,11 +42,13 @@ INSTALLED_APPS = [
     'NI_api',
     'djoser',
     'drf_spectacular',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -74,6 +76,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'NI.wsgi.application'
 
+# Custom user model
+AUTH_USER_MODEL = "NI_api.User"
 
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
@@ -116,6 +120,10 @@ USE_I18N = True
 
 USE_TZ = True
 
+# CORS settings
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:8000',
+]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
