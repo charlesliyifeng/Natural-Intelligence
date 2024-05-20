@@ -2,7 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from ..models import Question
-from ..serializers import QuestionSerializer
+from ..serializers import QuestionSerializer, QuestionInputSerializer
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from ..permissions import ReadOnly, IsOwner
 from rest_framework.permissions import IsAuthenticated
@@ -24,7 +24,7 @@ class QuestionListApiView(APIView):
 
     # 2. Create
     @extend_schema(
-        request=QuestionSerializer,
+        request=QuestionInputSerializer,
     )
     def post(self, request, *args, **kwargs):
         '''
@@ -74,7 +74,7 @@ class QuestionDetailApiView(APIView):
 
     # 4. Update
     @extend_schema(
-        request=QuestionSerializer,
+        request=QuestionInputSerializer,
     )
     def put(self, request, question_id, *args, **kwargs):
         '''
@@ -87,9 +87,9 @@ class QuestionDetailApiView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
         data = {
-            'task': request.data.get('task'), 
-            'completed': request.data.get('completed'), 
-            'user': request.user.id
+            'title': request.data.get('title'), 
+            'body': request.data.get('body'), 
+            'user': question_instance.user.pk,
         }
         serializer = QuestionSerializer(instance = question_instance, data=data, partial = True)
         if serializer.is_valid():

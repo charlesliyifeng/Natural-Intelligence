@@ -2,7 +2,7 @@ from rest_framework import serializers
 from .models import Question, Answer
 from djoser.serializers import UserSerializer, UserCreateSerializer as BaseUserSerializer
 
-
+# User serializers
 class UserCreateSerializer(BaseUserSerializer):
     class Meta(BaseUserSerializer.Meta):
         fields = ['id', 'email', 'username', 'password']
@@ -13,6 +13,7 @@ class CurrentUserSerializer(UserSerializer):
         fields = ['id', 'email', 'username', 'password']
 
 
+# Content serializers
 class QuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
@@ -29,3 +30,16 @@ class AnswerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
         fields = ["id", "body", "accepted", "timestamp", "updated", "user", "question"]
+
+
+# drf-spectacular input serializers
+class QuestionInputSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Question
+        fields = ["title", "body"]
+
+
+class AnswerInputSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Answer
+        fields = ["body"]

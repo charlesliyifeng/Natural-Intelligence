@@ -2,7 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from ..models import Answer
-from ..serializers import AnswerSerializer
+from ..serializers import AnswerSerializer, AnswerInputSerializer
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from ..permissions import ReadOnly, IsOwner
 from rest_framework.permissions import IsAuthenticated
@@ -24,7 +24,7 @@ class AnswerListApiView(APIView):
     
     # 2. Create
     @extend_schema(
-        request=AnswerSerializer,
+        request=AnswerInputSerializer,
     )
     def post(self, request, question_id, *args, **kwargs):
         '''
@@ -72,7 +72,7 @@ class AnswerDetailApiView(APIView):
 
     # 4. Update
     @extend_schema(
-        request=AnswerSerializer,
+        request=AnswerInputSerializer,
     )
     def put(self, request, answer_id, *args, **kwargs):
         '''
