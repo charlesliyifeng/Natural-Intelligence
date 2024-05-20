@@ -10,7 +10,7 @@ from .views.answer_views import (
 
 urlpatterns = [
     path('questions', QuestionListApiView.as_view()),
-    path('questions/<int:question_id>/', QuestionDetailApiView.as_view()),
-    path('questions/<int:question_id>/answers', AnswerListApiView.as_view()),
-    path('answers/<int:answer_id>/', AnswerDetailApiView.as_view()),
+    path('question/<int:question_id>/', QuestionDetailApiView.as_view()),
+    path('question/<int:question_id>/answers', AnswerListApiView.as_view()),
+    path('answer/<int:answer_id>/', AnswerDetailApiView.as_view()),
 ]

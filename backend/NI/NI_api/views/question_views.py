@@ -1,4 +1,4 @@
-from rest_framework.views import APIView
+from rest_framework.generics import GenericAPIView
 from rest_framework.response import Response
 from rest_framework import status
 from ..models import Question
@@ -8,8 +8,10 @@ from ..permissions import ReadOnly, IsOwner
 from rest_framework.permissions import IsAuthenticated
 from drf_spectacular.utils import extend_schema
 
-class QuestionListApiView(APIView):
-
+class QuestionListApiView(GenericAPIView):
+    
+    serializer_class = QuestionSerializer
+    queryset = Question.objects.all()
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated | ReadOnly]
 
@@ -18,8 +20,8 @@ class QuestionListApiView(APIView):
         '''
         List all questions
         '''
-        questions = Question.objects.all()
-        serializer = QuestionSerializer(questions, many=True)
+        questions = self.get_queryset()
+        serializer = self.get_serializer(questions, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     # 2. Create
@@ -35,7 +37,7 @@ class QuestionListApiView(APIView):
             'body': request.data.get('body'), 
             'user': request.user.id
         }
-        serializer = QuestionSerializer(data=data)
+        serializer = self.get_serializer(data=data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -43,8 +45,10 @@ class QuestionListApiView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
-class QuestionDetailApiView(APIView):
+class QuestionDetailApiView(GenericAPIView):
 
+    serializer_class = QuestionSerializer
+    queryset = Question.objects.all()
     authentication_classes = [JWTAuthentication]
     permission_classes = [ReadOnly | (IsAuthenticated & IsOwner)]
 
@@ -53,7 +57,7 @@ class QuestionDetailApiView(APIView):
         Helper method to get the object with given question_id
         '''
         try:
-            return Question.objects.get(id=question_id)
+            return self.get_queryset().get(id=question_id)
         except Question.DoesNotExist:
             return None
 
@@ -69,7 +73,7 @@ class QuestionDetailApiView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        serializer = QuestionSerializer(question_instance)
+        serializer = self.get_serializer(question_instance)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
     # 4. Update
@@ -91,7 +95,7 @@ class QuestionDetailApiView(APIView):
             'body': request.data.get('body'), 
             'user': question_instance.user.pk,
         }
-        serializer = QuestionSerializer(instance = question_instance, data=data, partial = True)
+        serializer = self.get_serializer(instance = question_instance, data=data, partial = True)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_200_OK)
