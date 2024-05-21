@@ -1,9 +1,9 @@
 import Home from "./pages/Home";
-import BasicThreadView from "./pages/BasicThreadView";
-import StyledThreadView from "./pages/StyledThreadView";
+import Solution from "./pages/Solution";
+
 import React from "react";
 import "./App.css";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, createBrowserRouter, RouterProvider, createRoutesFromElements } from "react-router-dom";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { blue, orange } from "@mui/material/colors";
 
@@ -15,16 +15,19 @@ const theme = createTheme({
 });
 
 const App: React.FC = () => {
+    const router = createBrowserRouter(
+        createRoutesFromElements(
+            <Route path="/">
+                <Route index element={<Home />} />
+                <Route path="solution" element={<Solution />} />
+            </Route>,
+        ),
+    );
+
     return (
         <div className="App">
             <ThemeProvider theme={theme}>
-                <BrowserRouter>
-                    <Routes>
-                        <Route path="/thread/1" element={<BasicThreadView />} />
-                        <Route path="/thread/1/styled" element={<StyledThreadView />} />
-                        <Route path="/" element={<Home />} />
-                    </Routes>
-                </BrowserRouter>
+                <RouterProvider router={router} />{" "}
             </ThemeProvider>
         </div>
     );
