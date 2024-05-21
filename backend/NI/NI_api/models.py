@@ -1,6 +1,19 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AbstractUser
 
+# Custom user model
+class User(AbstractUser):
+    pass
+
+
+# User profile
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete = models.CASCADE)
+    bio = models.TextField(max_length = 500, blank = True)
+    profile_picture = models.ImageField(null = True, blank = True)
+    
+
+# Content related models
 class Question(models.Model):
     title = models.CharField(max_length = 180)
     body = models.TextField()
@@ -10,3 +23,19 @@ class Question(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Answer(models.Model):
+    body = models.TextField()
+    accepted = models.BooleanField(default = False)
+    timestamp = models.DateTimeField(auto_now_add = True, auto_now = False, blank = True)
+    updated = models.DateTimeField(auto_now = True, blank = True)
+    user = models.ForeignKey(User, on_delete = models.SET_NULL, blank = True, null = True)
+    question = models.ForeignKey(Question, 
+                                 on_delete = models.CASCADE, 
+                                 related_name="answers", 
+                                 blank = False, 
+                                 null = False)
+
+    def __str__(self):
+        return self.body
