@@ -42,4 +42,4 @@ class QuestionInputSerializer(serializers.ModelSerializer):
 class AnswerInputSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
-        fields = ["body"]
+        fields = ["body", "accepted"]

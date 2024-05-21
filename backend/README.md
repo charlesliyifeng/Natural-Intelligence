@@ -3,8 +3,16 @@
 This is the backend of Natural Intelligence.
 
 ## TODO
-- integrate RAG prototype
 - integrate with frontend
+- integrate RAG prototype
+    - session-based history
+    - store AI answer in db
+- create / get user profile
+- views
+- comments
+- votes
+- searching
+- tagging
 
 ## Acknowledgements
 This project uses:

@@ -86,7 +86,7 @@ class AnswerDetailApiView(GenericAPIView):
         if answer is not None:
             data = {
                 'body': request.data.get('body'), 
-                'accepted': answer.accepted,
+                'accepted': request.data.get('accepted'),
                 'user': answer.user.pk,
                 'question': answer.question.pk
             }
