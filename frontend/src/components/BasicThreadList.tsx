@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 const BasicThreadList: React.FC = () => {
     return (
         <div style={{ width: "25vw", margin: "auto", textAlign: "center" }}>
-            <h4>{"Welcome to my forum!"}</h4>
+            <h4>{"Welcome to Ni!"}</h4>
             <ul>
                 <li>
                     <Link to="/thread/1">{"Inspirational Quotes"}</Link>
