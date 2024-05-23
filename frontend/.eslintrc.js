@@ -44,6 +44,7 @@ module.exports = {
             "error",
             { groups: ["index", "sibling", "parent", "internal", "external", "builtin", "object", "type"] },
         ],
+        "import/named": "off",
         "prettier/prettier": [
             "error", {
                 "endOfLine": "auto"

@@ -1,6 +1,6 @@
 import UserAvatar from "./UserAvatar";
-import UserContext from "../contexts/UserContext";
-import { User, newUser } from "../types/User";
+import UserContext from "../../contexts/UserContext";
+import { User, newUser } from "../../types/User";
 
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";

@@ -50,7 +50,7 @@ export function formatViews(views: number): string {
 // get id parameter from url
 import { useParams } from "react-router-dom";
 
-function getIdParam(): number {
+export function getIdParam(): number {
     const { id } = useParams();
     if (id) {
         return +id;
@@ -58,5 +58,3 @@ function getIdParam(): number {
         return -1;
     }
 }
-
-export default getIdParam;
