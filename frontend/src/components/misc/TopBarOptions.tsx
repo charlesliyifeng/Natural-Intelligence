@@ -1,4 +1,4 @@
-import UserAvatar from "./UserAvatar";
+import UserAvatar from "../generic/UserAvatar";
 import UserContext from "../../contexts/UserContext";
 import { User, newUser } from "../../types/User";
 
@@ -90,7 +90,7 @@ const TopBarOptions: React.FC = () => {
         return (
             <Stack direction={"row"} spacing={5}>
                 <SignoutButton user={user} setUser={setUser} />
-                <UserAvatar userID={user.id} username={user.name} />
+                <UserAvatar user={user} size={20} />
             </Stack>
         );
     }

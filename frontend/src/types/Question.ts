@@ -17,14 +17,14 @@ export type Question = {
     comments: Comment[];
 };
 
-export function newQuestion(author = -1, title = "", body = "", tags: string[] = []): Question {
+export function newQuestion(author = newUser(), title = "", body = "", tags: string[] = []): Question {
     const question: Question = {
         id: -1,
         title: title,
         body: body,
-        author: newUser(author),
-        createdAt: "",
-        updatedAt: "",
+        author: author,
+        createdAt: "2020-01-01",
+        updatedAt: "2020-01-01",
         votes: 0,
         userVote: 0,
         answersCount: 0,

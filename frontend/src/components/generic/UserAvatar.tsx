@@ -1,3 +1,5 @@
+import { User } from "../../types/User";
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import Avatar from "@mui/material/Avatar";
@@ -49,24 +51,19 @@ function stringAvatar(name: string, fontSize: number) {
 
 // props for UserAvatar
 type UserAvatarProps = {
-    userID: number;
-    username: string;
-    fontSize?: number;
+    user: User;
+    size: number;
 };
 
-const UserAvatar: React.FC<UserAvatarProps> = ({ userID, username, fontSize }) => {
+const UserAvatar: React.FC<UserAvatarProps> = ({ user, size }) => {
     const navigate = useNavigate();
 
     function handleAvatarClick() {
-        navigate(`/user/${userID}`);
+        navigate(`/user/${user.id}`);
     }
 
     // get initial of name
-    return <Avatar {...stringAvatar(username, fontSize!)} onClick={handleAvatarClick} />;
-};
-
-UserAvatar.defaultProps = {
-    fontSize: 20,
+    return <Avatar {...stringAvatar(user.name, size)} onClick={handleAvatarClick} />;
 };
 
 export default UserAvatar;

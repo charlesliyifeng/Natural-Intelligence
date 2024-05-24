@@ -1,11 +1,12 @@
 import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../lib/hooks/useQueryParams.hook";
+import QuestionsList from "../components/forum/QuestionsList";
+import { testQuestions } from "./testQuestions";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import React from "react";
 
 const Forum: React.FC = () => {
@@ -29,9 +30,13 @@ const Forum: React.FC = () => {
                     <Grid item xs={12}>
                         <ForumOverview queryParams={queryParams} setQueryParams={setQueryParams} />
                     </Grid>
-                    {/* Question Items */}
+                    {/* Questions List */}
                     <Grid item xs={12}>
-                        <Paper sx={{ p: 2, display: "flex", flexDirection: "column" }}>{/* <Orders /> */}</Paper>
+                        <QuestionsList questions={testQuestions} />
+                    </Grid>
+                    {/* Pagination */}
+                    <Grid item xs={12}>
+                        {/* Pagination */}
                     </Grid>
                 </Grid>
             </Container>

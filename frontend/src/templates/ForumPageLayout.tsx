@@ -6,7 +6,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { Outlet } from "react-router-dom";
 import Box from "@mui/material/Box";
 
-const drawerWidth: number = 240;
+const drawerWidth: number = 200;
 
 const ForumPageLayout: React.FC = () => {
     const [open, setOpen] = React.useState(true);
