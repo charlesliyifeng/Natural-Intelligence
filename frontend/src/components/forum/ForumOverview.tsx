@@ -10,9 +10,10 @@ import { URLSearchParamsInit } from "react-router-dom";
 interface ForumOverviewProps {
     queryParams: Record<string, string>;
     setQueryParams: (queryObj: URLSearchParamsInit | undefined) => void;
+    questionsCount: number;
 }
 
-const ForumOverview: React.FC<ForumOverviewProps> = ({ queryParams, setQueryParams }) => {
+const ForumOverview: React.FC<ForumOverviewProps> = ({ queryParams, setQueryParams, questionsCount }) => {
     return (
         <Paper
             sx={{
@@ -30,7 +31,7 @@ const ForumOverview: React.FC<ForumOverviewProps> = ({ queryParams, setQueryPara
                 </Grid>
                 <Grid item xs={8}>
                     <Typography variant="h6" textAlign={"left"} padding={1} paddingTop={3}>
-                        {"???"} Questions
+                        {questionsCount} Questions
                     </Typography>
                 </Grid>
                 <Grid item xs={4}>

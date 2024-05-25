@@ -1,6 +1,7 @@
 import { Question } from "../../types/Question";
 import UserAvatar from "../generic/UserAvatar";
 import IconText from "../generic/IconText";
+import TagDisplay from "../generic/TagDisplay";
 import { formatViews } from "../../lib/helpers/helper";
 
 import Card from "@mui/material/Card";
@@ -36,14 +37,15 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question }) => {
                 subheader={question.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}
             />
-            <CardContent sx={{ textAlign: "left" }}>
+            <CardContent sx={{ textAlign: "left", paddingLeft: 2, paddingBottom: 0 }}>
                 <Typography variant="h6" color={"black"} sx={{ fontWeight: "bold", fontSize: 16 }}>
                     {question.title}
                 </Typography>
                 <Typography variant="body2">{question.body}</Typography>
             </CardContent>
-            <CardActions>
+            <CardActions sx={{ display: "grid", p: 1 }}>
                 {/* Tags */}
+                <TagDisplay tags={question.tags} />
                 {/* votes, answers, views */}
                 <Stack direction={"row"} spacing={3} color={"dimgray"} p={1}>
                     <IconText icon={<RecommendIcon />} text={question.votes.toString()} />

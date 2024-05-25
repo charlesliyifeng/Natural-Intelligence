@@ -1,7 +1,7 @@
+import { testQuestions } from "./testQuestions";
 import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../lib/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
-import { testQuestions } from "./testQuestions";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
@@ -28,7 +28,11 @@ const Forum: React.FC = () => {
                 <Grid container spacing={3}>
                     {/* Forum Overview */}
                     <Grid item xs={12}>
-                        <ForumOverview queryParams={queryParams} setQueryParams={setQueryParams} />
+                        <ForumOverview
+                            queryParams={queryParams}
+                            setQueryParams={setQueryParams}
+                            questionsCount={testQuestions.length}
+                        />
                     </Grid>
                     {/* Questions List */}
                     <Grid item xs={12}>
