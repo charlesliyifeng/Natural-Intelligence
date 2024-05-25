@@ -1,5 +1,7 @@
 import Home from "./pages/Home";
 import Solution from "./pages/Solution";
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
 
 import React from "react";
 import "./App.css";
@@ -19,7 +21,9 @@ const App: React.FC = () => {
         createRoutesFromElements(
             <Route path="/">
                 <Route index element={<Home />} />
+                <Route path="signin" element={<SignIn />} />
                 <Route path="solution" element={<Solution />} />
+                <Route path="signup" element={<SignUp />} />
             </Route>,
         ),
     );
