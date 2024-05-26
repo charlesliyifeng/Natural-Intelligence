@@ -1,16 +1,35 @@
-import { testQuestions } from "./testQuestions";
+import { Question } from "../types/Question";
 import ForumOverview from "../components/forum/ForumOverview";
 import useQueryParams from "../lib/hooks/useQueryParams.hook";
 import QuestionsList from "../components/forum/QuestionsList";
+import { getQuestions } from "../lib/api/question";
 
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const Forum: React.FC = () => {
     const { queryParams, setQueryParams } = useQueryParams();
+    const [questions, setQuestions] = useState<Question[]>();
+
+    useEffect(() => {
+        const fetchQuestions = async () => {
+            try {
+                const response = await getQuestions();
+                setQuestions(response);
+            } catch (error) {
+                // Handle error or redirect to login
+            }
+        };
+
+        fetchQuestions();
+    }, []);
+
+    if (questions === undefined) {
+        return <div></div>;
+    }
 
     return (
         <Box
@@ -31,12 +50,12 @@ const Forum: React.FC = () => {
                         <ForumOverview
                             queryParams={queryParams}
                             setQueryParams={setQueryParams}
-                            questionsCount={testQuestions.length}
+                            questionsCount={questions.length}
                         />
                     </Grid>
                     {/* Questions List */}
                     <Grid item xs={12}>
-                        <QuestionsList questions={testQuestions} />
+                        <QuestionsList questions={questions} />
                     </Grid>
                     {/* Pagination */}
                     <Grid item xs={12}>
