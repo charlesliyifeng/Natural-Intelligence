@@ -14,7 +14,7 @@ const Home: React.FC = () => {
     };
 
     const handleForumClick = () => {
-        navigate("/question");
+        navigate("/forum");
     };
 
     const handleSignInClick = () => {
