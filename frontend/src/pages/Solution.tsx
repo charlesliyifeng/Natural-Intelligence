@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 
 const Solution: React.FC = () => {
     const location = useLocation();
-    const { enteredText } = location.state as { enteredText: string };
+    const { enteredText } = location.state ? (location.state as { enteredText: string }) : { enteredText: "" };
 
     return (
         <Box

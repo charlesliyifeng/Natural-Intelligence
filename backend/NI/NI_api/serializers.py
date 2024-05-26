@@ -8,9 +8,9 @@ class UserCreateSerializer(BaseUserSerializer):
         fields = ['id', 'email', 'username', 'password']
 
 
-class CurrentUserSerializer(UserSerializer):
+class CommonUserSerializer(UserSerializer):
     class Meta(UserSerializer.Meta):
-        fields = ['id', 'email', 'username', 'password']
+        fields = ['id', 'username']
 
 
 # Content serializers
@@ -23,6 +23,7 @@ class QuestionSerializer(serializers.ModelSerializer):
         representation = super().to_representation(instance)
         representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
         representation["answers_count"] = instance.answers.count()
+        representation["user"] = CommonUserSerializer(instance.user).data
         return representation
 
 

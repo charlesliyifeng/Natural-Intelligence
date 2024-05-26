@@ -1,5 +1,6 @@
 import { Comment } from "./Comment";
 import { User, newUser } from "./User";
+import { Tag } from "./Tag";
 
 export type Question = {
     id: number;
@@ -13,18 +14,18 @@ export type Question = {
     answersCount: number;
     accepted: boolean;
     views: number;
-    tags: string[];
+    tags: Tag[];
     comments: Comment[];
 };
 
-export function newQuestion(author = -1, title = "", body = "", tags: string[] = []): Question {
+export function newQuestion(author = newUser(), title = "", body = "", tags: Tag[] = []): Question {
     const question: Question = {
         id: -1,
         title: title,
         body: body,
-        author: newUser(author),
-        createdAt: "",
-        updatedAt: "",
+        author: author,
+        createdAt: "2020-01-01",
+        updatedAt: "2020-01-01",
         votes: 0,
         userVote: 0,
         answersCount: 0,
