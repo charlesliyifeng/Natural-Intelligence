@@ -1,6 +1,9 @@
 import UserContext from "../contexts/UserContext";
 import React, { useState, useContext } from "react";
 import { Box, Button, TextField, Typography } from "@mui/material";
+import SendIcon from "@mui/icons-material/Send";
+import HomeIcon from "@mui/icons-material/Home";
+import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
 import { useNavigate } from "react-router-dom";
 
 const SignIn: React.FC = () => {
@@ -46,13 +49,25 @@ const SignIn: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
-            <Button variant="contained" color="primary" onClick={handleSignIn}>
+            <Button variant="contained" color="primary" endIcon={<SendIcon />} onClick={handleSignIn}>
                 Sign In
             </Button>
-            <Button variant="outlined" color="secondary" onClick={handleSignUpNavigation} sx={{ marginTop: 2 }}>
-                Sign Up now
+            <Button
+                variant="outlined"
+                color="secondary"
+                endIcon={<AppRegistrationIcon />}
+                onClick={handleSignUpNavigation}
+                sx={{ marginTop: 2 }}
+            >
+                Sign Up
             </Button>
-            <Button variant="outlined" color="secondary" onClick={handleGoBackHome} sx={{ marginTop: 2 }}>
+            <Button
+                variant="text"
+                color="secondary"
+                endIcon={<HomeIcon />}
+                onClick={handleGoBackHome}
+                sx={{ marginTop: 2 }}
+            >
                 Home
             </Button>
         </Box>
