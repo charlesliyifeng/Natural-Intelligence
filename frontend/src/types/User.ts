@@ -1,12 +1,12 @@
 export type User = {
     id: number;
-    name: string;
+    username: string;
 };
 
-export function newUser(userID = -1, name = "NO_NAME"): User {
+export function newUser(userID = -1, name = ""): User {
     const newUser: User = {
         id: userID,
-        name: name,
+        username: name,
     };
 
     return newUser;
@@ -21,15 +21,3 @@ export type UserDetails = {
     updatedAt: string;
 };
 
-export function newUserDetails(userID = -1, name = ""): UserDetails {
-    const newUser: UserDetails = {
-        id: userID,
-        name: name,
-        email: "",
-        password: "",
-        createdAt: "",
-        updatedAt: "",
-    };
-
-    return newUser;
-}

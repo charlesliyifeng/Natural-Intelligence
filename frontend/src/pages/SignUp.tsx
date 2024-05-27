@@ -1,70 +1,79 @@
-// src/pages/SignUp.tsx
-
 import UserContext from "../contexts/UserContext";
-import { UserDetails, newUserDetails } from "../types/User";
 import React, { useState, useContext } from "react";
 import { Box, Button, TextField, Typography } from "@mui/material";
+import SendIcon from "@mui/icons-material/Send";
+import HomeIcon from "@mui/icons-material/Home";
 import { useNavigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
-    const navigate = useNavigate();
     const { setUser } = useContext(UserContext);
-    const [userDetails, setUserDetails] = useState<UserDetails>(newUserDetails());
+    const navigate = useNavigate();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [name, setName] = useState("");
 
-    const handleSignUpClick = () => {
-        // ...
-        setUser({ id: userDetails.id, name: userDetails.name });
-        navigate("/signin");
+    const handleSignUp = () => {
+        // sign-up stuff from backend (to be update)
+        const user = { id: 1, username: name };
+        setUser(user);
+        navigate("/SignIn");
+    };
+
+    const handleGoBackHome = () => {
+        navigate("/");
     };
 
     return (
-        <Box
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            justifyContent="center"
-            height="100vh"
-            paddingTop={10}
-        >
-            <Typography
-                variant="h4"
-                marginBottom={3}
-                sx={{
-                    fontFamily: "Georgia",
-                    fontWeight: "bold",
-                    fontStyle: "italic",
-                    color: "#0979CC",
-                }}
-            >
+        <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" height="100vh">
+            <Typography variant="h4" marginBottom={3}>
                 Sign Up
             </Typography>
-            <Box display="flex" flexDirection="column" gap={2} width="300px">
-                <TextField
-                    label="Name"
-                    variant="outlined"
-                    fullWidth
-                    value={userDetails.name}
-                    onChange={(e) => setUserDetails({ ...userDetails, name: e.target.value })}
-                />
-                <TextField
-                    label="Email"
-                    variant="outlined"
-                    fullWidth
-                    value={userDetails.email}
-                    onChange={(e) => setUserDetails({ ...userDetails, email: e.target.value })}
-                />
-                <TextField
-                    label="Password"
-                    type="password"
-                    variant="outlined"
-                    fullWidth
-                    value={userDetails.password}
-                    onChange={(e) => setUserDetails({ ...userDetails, password: e.target.value })}
-                />
-                <Button variant="contained" color="primary" onClick={handleSignUpClick}>
-                    Sign Up
-                </Button>
-            </Box>
+            <TextField
+                label="Name"
+                variant="outlined"
+                fullWidth
+                margin="normal"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+            />
+            <TextField
+                label="Email"
+                variant="outlined"
+                fullWidth
+                margin="normal"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+            />
+            <TextField
+                label="Password"
+                variant="outlined"
+                type="password"
+                fullWidth
+                margin="normal"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+            />
+            <TextField
+                label="Password"
+                variant="outlined"
+                type="password"
+                fullWidth
+                margin="normal"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+            />
+            <Button variant="contained" color="primary" endIcon={<SendIcon />} onClick={handleSignUp}>
+                Sign Up
+            </Button>
+            <Button
+                variant="outlined"
+                color="secondary"
+                endIcon={<HomeIcon />}
+                onClick={handleGoBackHome}
+                sx={{ marginTop: 2 }}
+            >
+                Home
+            </Button>
         </Box>
     );
 };
