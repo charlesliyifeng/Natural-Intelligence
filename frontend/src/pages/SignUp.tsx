@@ -14,7 +14,7 @@ const SignUp: React.FC = () => {
 
     const handleSignUp = () => {
         // sign-up stuff from backend (to be update)
-        const user = { id: 1, name: name };
+        const user = { id: 1, username: name };
         setUser(user);
         navigate("/SignIn");
     };

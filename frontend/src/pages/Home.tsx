@@ -41,13 +41,13 @@ const Home: React.FC = () => {
             >
                 Unlock your potential here, where learning and collaboration go hand in hand
             </Typography>
-            {user.name ? (
+            {user.username ? (
                 <Typography
                     variant="h6"
                     marginBottom={3}
                     sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "#0979CC" }}
                 >
-                    Welcome, {user.name}
+                    Welcome, {user.username}
                 </Typography>
             ) : null}
             <Box display="flex" gap={1} marginBottom={5}>
@@ -73,7 +73,7 @@ const Home: React.FC = () => {
                 <Button variant="contained" color="secondary" endIcon={<ForumIcon />} onClick={handleForumClick}>
                     Go to Forum
                 </Button>
-                {!user.name && (
+                {!user.username && (
                     <Button
                         variant="contained"
                         color="primary"

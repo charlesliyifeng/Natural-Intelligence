@@ -14,7 +14,7 @@ const SignIn: React.FC = () => {
 
     const handleSignIn = () => {
         // sign-in stufff to be updated
-        const user = { id: 1, name: "Handsome" };
+        const user = { id: 1, username: "Handsome" };
         setUser(user);
         navigate("/");
     };
