@@ -63,7 +63,7 @@ const UserAvatar: React.FC<UserAvatarProps> = ({ user, size }) => {
     }
 
     // get initial of name
-    return <Avatar {...stringAvatar(user.name, size)} onClick={handleAvatarClick} />;
+    return <Avatar {...stringAvatar(user.username, size)} onClick={handleAvatarClick} />;
 };
 
 export default UserAvatar;

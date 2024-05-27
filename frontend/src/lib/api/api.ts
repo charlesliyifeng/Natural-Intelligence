@@ -1,4 +1,5 @@
 import axios from "axios";
+import { TokenManager } from "../helpers/TokenManager";
 
 const BACKEND_URL = "http://localhost:8000/";
 
@@ -9,7 +10,7 @@ const api = axios.create({
 // requests interceptor to append authorization header
 api.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem("token");
+        const token = TokenManager.getToken();
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -30,9 +31,9 @@ api.interceptors.response.use(
             originalRequest._retry = true;
 
             try {
-                const refreshToken = localStorage.getItem("refreshToken");
-                const response = await axios.post(BACKEND_URL + "auth/jwt/refresh/", { refresh: refreshToken });
-                const { token } = response.data.access;
+                const refreshToken = TokenManager.getRefreshToken();
+                const response = await axios.post(BACKEND_URL + "auth/jwt/refresh/", { refreshToken });
+                const { token } = response.data;
 
                 localStorage.setItem("token", token);
 

@@ -6,7 +6,7 @@ from .managers import CustomUserManager
 class User(AbstractUser):
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ['username']
-    username = models.CharField(max_length = 30, unique = True)
+    username = models.CharField(max_length = 30, unique = False)
     email = models.EmailField(unique = True)
 
     objects = CustomUserManager()

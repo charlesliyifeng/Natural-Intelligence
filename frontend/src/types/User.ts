@@ -1,12 +1,12 @@
 export type User = {
     id: number;
-    name: string;
+    username: string;
 };
 
 export function newUser(userID = -1, name = "NO_NAME"): User {
     const newUser: User = {
         id: userID,
-        name: name,
+        username: name,
     };
 
     return newUser;

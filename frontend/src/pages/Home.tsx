@@ -43,7 +43,7 @@ const Home: React.FC = () => {
             >
                 Unlock your potential here, where learning and collaboration go hand in hand
             </Typography>
-            {user.name ? (
+            {user.username ? (
                 <Typography
                     variant="h6"
                     marginBottom={3}
@@ -54,7 +54,7 @@ const Home: React.FC = () => {
                         color: "#0979CC",
                     }}
                 >
-                    Welcome, {user.name}
+                    Welcome, {user.username}
                 </Typography>
             ) : (
                 <>

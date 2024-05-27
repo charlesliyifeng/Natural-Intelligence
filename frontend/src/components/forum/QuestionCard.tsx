@@ -33,7 +33,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question }) => {
                         <MoreVertIcon />
                     </IconButton>
                 }
-                title={author.name}
+                title={author.username}
                 subheader={question.createdAt}
                 sx={{ textAlign: "left", paddingBottom: 0 }}
             />

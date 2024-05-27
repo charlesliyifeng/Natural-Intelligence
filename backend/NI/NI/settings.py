@@ -173,7 +173,10 @@ SIMPLE_JWT = {
 
 # dojser settings
 DJOSER = {
+    'TOKEN_MODEL': None,
     'SERIALIZERS': {
         'user_create': 'NI_api.serializers.UserCreateSerializer',
-    }
+        'user': 'NI_api.serializers.UserSerializer',
+        'current_user': 'NI_api.serializers.UserSerializer',
+    },
 }

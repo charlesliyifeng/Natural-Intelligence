@@ -13,7 +13,7 @@ const SignUp: React.FC = () => {
 
     const handleSignUpClick = () => {
         // ...
-        setUser({ id: userDetails.id, name: userDetails.name });
+        setUser({ id: userDetails.id, username: userDetails.name });
         navigate("/signin");
     };
 
