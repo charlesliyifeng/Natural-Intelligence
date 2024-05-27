@@ -1,15 +1,16 @@
 from rest_framework import serializers
 from .models import Question, Answer
-from djoser.serializers import UserSerializer, UserCreateSerializer as BaseUserSerializer
+from djoser.serializers import (UserSerializer as BaseUserSerializer,
+                                UserCreateSerializer as BaseUserCreateSerializer)
 
 # User serializers
-class UserCreateSerializer(BaseUserSerializer):
-    class Meta(BaseUserSerializer.Meta):
+class UserCreateSerializer(BaseUserCreateSerializer):
+    class Meta(BaseUserCreateSerializer.Meta):
         fields = ['id', 'email', 'username', 'password']
 
 
-class CommonUserSerializer(UserSerializer):
-    class Meta(UserSerializer.Meta):
+class UserSerializer(BaseUserSerializer):
+    class Meta(BaseUserSerializer.Meta):
         fields = ['id', 'username']
 
 
@@ -23,7 +24,7 @@ class QuestionSerializer(serializers.ModelSerializer):
         representation = super().to_representation(instance)
         representation["accepted_answer"] = instance.answers.filter(accepted=True).exists()
         representation["answers_count"] = instance.answers.count()
-        representation["user"] = CommonUserSerializer(instance.user).data
+        representation["user"] = UserSerializer(instance.user).data
         return representation
 
 

@@ -170,3 +170,13 @@ SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(days=1),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=2),
 }
+
+# dojser settings
+DJOSER = {
+    'TOKEN_MODEL': None,
+    'SERIALIZERS': {
+        'user_create': 'NI_api.serializers.UserCreateSerializer',
+        'user': 'NI_api.serializers.UserSerializer',
+        'current_user': 'NI_api.serializers.UserSerializer',
+    },
+}
