@@ -1,9 +1,15 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from .managers import CustomUserManager
 
 # Custom user model
 class User(AbstractUser):
-    pass
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['username']
+    username = models.CharField(max_length = 30, unique = True)
+    email = models.EmailField(unique = True)
+
+    objects = CustomUserManager()
 
 
 # User profile

@@ -3,7 +3,7 @@ import axios from "axios";
 const BACKEND_URL = "http://localhost:8000/";
 
 const api = axios.create({
-    baseURL: BACKEND_URL + "NI-api/",
+    baseURL: BACKEND_URL,
 });
 
 // requests interceptor to append authorization header

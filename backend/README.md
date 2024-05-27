@@ -23,3 +23,4 @@ This project uses:
 This project was built using the following tutorials:
 - https://blog.logrocket.com/django-rest-framework-create-api/
 - https://testdriven.io/blog/drf-serializers/
+- https://testdriven.io/blog/django-custom-user-model/
