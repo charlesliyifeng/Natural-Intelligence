@@ -1,5 +1,5 @@
 import { User, newUser } from "../types/User";
-import { createContext } from "react";
+import React, { createContext, useState } from "react";
 
 type Props = {
     user: User;
@@ -12,5 +12,11 @@ const init: Props = {
 };
 
 const UserContext = createContext<Props>(init);
+
+export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const [user, setUser] = useState<User>(newUser());
+
+    return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>;
+};
 
 export default UserContext;
