@@ -34,12 +34,7 @@ const Home: React.FC = () => {
             <Typography
                 variant="h5"
                 marginBottom={3}
-                sx={{
-                    fontFamily: "Georgia",
-                    fontWeight: "bold",
-                    fontStyle: "italic",
-                    color: "#0979CC",
-                }}
+                sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "#0979CC" }}
             >
                 Unlock your potential here, where learning and collaboration go hand in hand
             </Typography>
@@ -47,47 +42,41 @@ const Home: React.FC = () => {
                 <Typography
                     variant="h6"
                     marginBottom={3}
-                    sx={{
-                        fontFamily: "Georgia",
-                        fontWeight: "bold",
-                        fontStyle: "italic",
-                        color: "#0979CC",
-                    }}
+                    sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "#0979CC" }}
                 >
                     Welcome, {user.name}
                 </Typography>
-            ) : (
-                <>
-                    <Box display="flex" gap={1} marginBottom={5}>
-                        <TextField
-                            label="Enter your question"
-                            variant="outlined"
-                            fullWidth
-                            value={enteredText}
-                            onChange={(e) => setEnteredText(e.target.value)}
-                            sx={{ width: "100%", minHeight: "100px" }}
-                            multiline
-                            rows={1}
-                        />
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            sx={{ width: "30px", height: "56px", fontSize: "13px" }}
-                            onClick={handleEnterClick}
-                        >
-                            Enter
-                        </Button>
-                    </Box>
-                    <Box display="flex" flexDirection="column" gap={3}>
-                        <Button variant="contained" color="secondary" onClick={handleForumClick}>
-                            Go to Forum
-                        </Button>
-                        <Button variant="contained" color="primary" onClick={handleSignInClick}>
-                            Sign In
-                        </Button>
-                    </Box>
-                </>
-            )}
+            ) : null}
+            <Box display="flex" gap={1} marginBottom={5}>
+                <TextField
+                    label="Enter your question"
+                    variant="outlined"
+                    fullWidth
+                    value={enteredText}
+                    onChange={(e) => setEnteredText(e.target.value)}
+                    sx={{ width: "100%", minHeight: "100px" }}
+                    multiline
+                    rows={1}
+                />
+                <Button
+                    variant="contained"
+                    color="primary"
+                    sx={{ width: "30px", height: "56px", fontSize: "13px" }}
+                    onClick={handleEnterClick}
+                >
+                    Enter
+                </Button>
+            </Box>
+            <Box display="flex" flexDirection="column" gap={3}>
+                <Button variant="contained" color="secondary" onClick={handleForumClick}>
+                    Go to Forum
+                </Button>
+                {!user.name && (
+                    <Button variant="contained" color="primary" onClick={handleSignInClick}>
+                        Sign In
+                    </Button>
+                )}
+            </Box>
         </Box>
     );
 };

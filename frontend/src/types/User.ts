@@ -3,7 +3,7 @@ export type User = {
     name: string;
 };
 
-export function newUser(userID = -1, name = "NO_NAME"): User {
+export function newUser(userID = -1, name = ""): User {
     const newUser: User = {
         id: userID,
         name: name,
