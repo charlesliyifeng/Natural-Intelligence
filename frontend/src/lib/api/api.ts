@@ -1,5 +1,5 @@
+import { TokenManager } from "../helpers/tokenManager";
 import axios from "axios";
-import { TokenManager } from "../helpers/TokenManager";
 
 const BACKEND_URL = "http://localhost:8000/";
 

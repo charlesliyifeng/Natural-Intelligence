@@ -20,4 +20,3 @@ export type UserDetails = {
     createdAt: string;
     updatedAt: string;
 };
-
