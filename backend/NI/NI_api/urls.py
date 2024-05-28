@@ -1,16 +1,16 @@
 from django.urls import path, include
 from .views.question_views import (
-    QuestionListApiView,
-    QuestionDetailApiView,
+    QuestionsList,
+    QuestionDetail,
 )
 from .views.answer_views import (
-    AnswerListApiView,
-    AnswerDetailApiView,
+    AnswersList,
+    AnswerDetail,
 )
 
 urlpatterns = [
-    path('questions', QuestionListApiView.as_view()),
-    path('question/<int:question_id>/', QuestionDetailApiView.as_view()),
-    path('question/<int:question_id>/answers', AnswerListApiView.as_view()),
-    path('answer/<int:answer_id>/', AnswerDetailApiView.as_view()),
+    path('questions', QuestionsList.as_view()),
+    path('question/<int:pk>/', QuestionDetail.as_view()),
+    path('question/<int:pk>/answers', AnswersList.as_view()),
+    path('answer/<int:pk>/', AnswerDetail.as_view()),
 ]

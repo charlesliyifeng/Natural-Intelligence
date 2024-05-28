@@ -14,8 +14,8 @@ class UserSerializer(BaseUserSerializer):
         fields = ['id', 'username']
 
 
-# Content serializers
-class QuestionSerializer(serializers.ModelSerializer):
+# Question serializers
+class QuestionReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "title", "body", "timestamp", "updated", "user"]
@@ -28,20 +28,48 @@ class QuestionSerializer(serializers.ModelSerializer):
         return representation
 
 
-class AnswerSerializer(serializers.ModelSerializer):
+class QuestionCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Question
+        fields = ["id", "title", "body", "user"]
+
+    def to_internal_value(self, data):
+        resource_data = data.copy()
+        resource_data["user"] = self.context["request"].user.id
+        return super().to_internal_value(resource_data)
+    
+
+class QuestionUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Question
+        fields = ["id", "title", "body"]
+
+
+# Answer serializers
+class AnswerReadSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
         fields = ["id", "body", "accepted", "timestamp", "updated", "user", "question"]
 
+    def to_representation(self, instance: Answer):
+        representation = super().to_representation(instance)
+        representation["user"] = UserSerializer(instance.user).data
+        return representation
 
-# drf-spectacular input serializers
-class QuestionInputSerializer(serializers.ModelSerializer):
+
+class AnswerCreateSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Question
-        fields = ["title", "body"]
+        model = Answer
+        fields = ["id", "body", "user", "question"]
+
+    def to_internal_value(self, data):
+        resource_data = data.copy()
+        resource_data["user"] = self.context["request"].user.id
+        resource_data["question"] = self.context["pk"]
+        return super().to_internal_value(resource_data)
 
 
-class AnswerInputSerializer(serializers.ModelSerializer):
+class AnswerUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = Answer
         fields = ["body", "accepted"]
