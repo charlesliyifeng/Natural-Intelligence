@@ -11,10 +11,17 @@ const SignUp: React.FC = () => {
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
 
     const handleSignUp = async () => {
+        /*
+        if (password !== confirmPassword) {
+            setError("Passwords do not match.");
+            return;
+        }
+        */
         try {
             await createUser({ email, username, password });
             const user = await signinUser({ email, password });
@@ -64,7 +71,28 @@ const SignUp: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
             />
-            <Button variant="contained" color="primary" endIcon={<SendIcon />} onClick={handleSignUp}>
+            <TextField
+                label="Confirm Password"
+                variant="outlined"
+                type="password"
+                fullWidth
+                margin="normal"
+                value={confirmPassword}
+                onChange={(e) => {
+                    setConfirmPassword(e.target.value);
+                    if (password !== e.target.value) {
+                        setError("Passwords do not match.");
+                    }
+                }}
+            />
+            <Button
+                variant="contained"
+                color="primary"
+                endIcon={<SendIcon />}
+                onClick={handleSignUp}
+                sx={{ marginTop: 2 }}
+                disabled={!email || !username || !password || password !== confirmPassword}
+            >
                 Sign Up
             </Button>
             <Button
