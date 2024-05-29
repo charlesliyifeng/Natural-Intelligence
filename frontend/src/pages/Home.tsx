@@ -32,8 +32,9 @@ const Home: React.FC = () => {
             justifyContent="center"
             height="100vh"
             paddingTop={10}
+            sx={{ bgcolor: "#F9FEFF" }}
         >
-            <img src={Logo} alt="Logo" style={{ width: "300px", height: "auto" }} />
+            <img src={Logo} alt="Logo" style={{ width: "330px", height: "auto", marginBottom: 10 }} />
             <Typography
                 variant="h5"
                 marginBottom={3}
@@ -50,26 +51,18 @@ const Home: React.FC = () => {
                     Welcome, {user.username}
                 </Typography>
             ) : null}
-            <Box display="flex" gap={1} marginBottom={5}>
+            <Box display="flex" sx={{ gap: 1, marginLeft: 8, marginBottom: 5 }}>
                 <TextField
-                    label="Enter your question"
+                    label="Enter your question here"
                     variant="outlined"
-                    fullWidth
                     value={enteredText}
                     onChange={(e) => setEnteredText(e.target.value)}
-                    sx={{ width: "100%", minHeight: "100px" }}
                     multiline
-                    rows={1}
+                    sx={{ width: "40ch" }}
                 />
-                <Button
-                    variant="contained"
-                    color="primary"
-                    sx={{ width: "30px", height: "56px", fontSize: "13px" }}
-                    endIcon={<SendIcon />}
-                    onClick={handleEnterClick}
-                ></Button>
+                <Button color="primary" endIcon={<SendIcon />} onClick={handleEnterClick}></Button>
             </Box>
-            <Box display="flex" flexDirection="column" gap={3}>
+            <Box display="flex" flexDirection="column" gap={2}>
                 <Button variant="contained" color="secondary" endIcon={<ForumIcon />} onClick={handleForumClick}>
                     Go to Forum
                 </Button>

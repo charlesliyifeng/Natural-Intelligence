@@ -1,7 +1,7 @@
 import UserContext from "../contexts/UserContext";
 import { createUser, signinUser } from "../lib/api/user";
 import React, { useState, useContext } from "react";
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import { useNavigate } from "react-router-dom";
@@ -37,54 +37,71 @@ const SignUp: React.FC = () => {
     };
 
     return (
-        <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" height="100vh">
-            <Typography variant="h4" marginBottom={3}>
-                Sign Up
+        <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+            justifyContent="center"
+            height="100vh"
+            sx={{ bgcolor: "#E9FAFF" }}
+        >
+            <Typography variant="h3" color="" marginBottom={2}>
+                <b>Sign Up</b>
             </Typography>
             {error && (
                 <Typography color="error" marginBottom={3}>
                     {error}
                 </Typography>
             )}
-            <TextField
-                label="Username"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-            />
-            <TextField
-                label="Email"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <TextField
-                label="Password"
-                variant="outlined"
-                type="password"
-                fullWidth
-                margin="normal"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <TextField
-                label="Confirm Password"
-                variant="outlined"
-                type="password"
-                fullWidth
-                margin="normal"
-                value={confirmPassword}
-                onChange={(e) => {
-                    setConfirmPassword(e.target.value);
-                    if (password !== e.target.value) {
-                        setError("Passwords do not match.");
-                    }
+            <Stack
+                sx={{
+                    width: "30ch",
                 }}
-            />
+            >
+                <TextField
+                    required
+                    label="Username"
+                    variant="outlined"
+                    fullWidth
+                    margin="normal"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                />
+                <TextField
+                    required
+                    label="Email"
+                    variant="outlined"
+                    fullWidth
+                    margin="normal"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+                <TextField
+                    required
+                    label="Password"
+                    variant="outlined"
+                    type="password"
+                    fullWidth
+                    margin="normal"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+                <TextField
+                    required
+                    label="Confirm Password"
+                    variant="outlined"
+                    type="password"
+                    fullWidth
+                    margin="normal"
+                    value={confirmPassword}
+                    onChange={(e) => {
+                        setConfirmPassword(e.target.value);
+                        if (password !== e.target.value) {
+                            setError("Passwords do not match.");
+                        }
+                    }}
+                />
+            </Stack>
             <Button
                 variant="contained"
                 color="primary"
@@ -96,11 +113,12 @@ const SignUp: React.FC = () => {
                 Sign Up
             </Button>
             <Button
-                variant="outlined"
+                variant="text"
                 color="secondary"
                 endIcon={<HomeIcon />}
                 onClick={handleGoBackHome}
-                sx={{ marginTop: 2 }}
+                size="large"
+                sx={{ marginTop: 20 }}
             >
                 Home
             </Button>
