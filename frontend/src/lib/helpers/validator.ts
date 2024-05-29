@@ -1,4 +1,3 @@
-import { UserDetails } from "../../types/User";
 
 function validatePassword(password: string): string[] {
     // return list of errors, returns empty list if password is valid
@@ -30,7 +29,9 @@ function validateEmail(email: string): boolean {
     return false;
 }
 
-function validateInput(params: UserDetails, confirmPassword: string): boolean {
+// Note: replace any with actual type
+// eslint-ignore-next-line
+function validateInput(params: any, confirmPassword: string): boolean {
     // validate input
     if (!(params.email && params.password && params.name)) {
         alert("name, email and password cannot be empty");

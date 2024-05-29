@@ -4,10 +4,28 @@ class ReadOnly(permissions.BasePermission):
     def has_permission(self, request, view):
         return request.method in permissions.SAFE_METHODS
 
-class IsOwner(permissions.BasePermission):
-    def has_object_permission(self, request, view, obj):
-        if request.method in permissions.SAFE_METHODS:
-            # Allow read-only methods for everyone
+
+class IsStaff(permissions.BasePermission):
+
+    def has_permission(self, request, view):
+        if request.user.is_staff:
             return True
-        # Check if the user making the request is the owner of the student object
-        return obj.user == request.user
+        return False
+
+    def has_object_permission(self, request, view, obj):
+        if request.user.is_staff:
+            return True
+        return False
+
+
+class IsOwner(permissions.BasePermission):
+
+    def has_permission(self, request, view):
+        if request.user.is_authenticated:
+            return True
+        return False
+
+    def has_object_permission(self, request, view, obj):
+        if obj.user == request.user:
+            return True
+        return False

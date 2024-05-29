@@ -1,119 +1,51 @@
-from rest_framework.generics import GenericAPIView
-from rest_framework.response import Response
-from rest_framework import status
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from ..models import Question
-from ..serializers import QuestionSerializer, QuestionInputSerializer
+from ..serializers import (
+    QuestionReadSerializer, 
+    QuestionCreateSerializer, 
+    QuestionUpdateSerializer,
+)
 from rest_framework_simplejwt.authentication import JWTAuthentication
-from ..permissions import ReadOnly, IsOwner
-from rest_framework.permissions import IsAuthenticated
-from drf_spectacular.utils import extend_schema
+from ..permissions import ReadOnly, IsOwner, IsStaff
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from drf_spectacular.utils import extend_schema_view, extend_schema
 
-class QuestionListApiView(GenericAPIView):
+@extend_schema_view(
+    list=extend_schema(summary="List all questions"),
+    create=extend_schema(summary="Create a question", request=QuestionCreateSerializer),
+)
+class QuestionsList(ListCreateAPIView):
     
-    serializer_class = QuestionSerializer
     queryset = Question.objects.all()
     authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated | ReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
-    # 1. List all
-    def get(self, request, *args, **kwargs):
-        '''
-        List all questions
-        '''
-        questions = self.get_queryset()
-        serializer = self.get_serializer(questions, many=True)
-        return Response(serializer.data, status=status.HTTP_200_OK)
+    def get_serializer_class(self):
+        if self.request.method == "POST":
+            return QuestionCreateSerializer
 
-    # 2. Create
-    @extend_schema(
-        request=QuestionInputSerializer,
-    )
-    def post(self, request, *args, **kwargs):
-        '''
-        Create new question with given data
-        '''
-        data = {
-            'title': request.data.get('title'), 
-            'body': request.data.get('body'), 
-            'user': request.user.id
-        }
-        serializer = self.get_serializer(data=data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        return QuestionReadSerializer
+    
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context.update({"request": self.request})
+        return context
     
 
-class QuestionDetailApiView(GenericAPIView):
+@extend_schema_view(
+    retrieve=extend_schema(summary="Retrieve a question"),
+    update=extend_schema(summary="Update a question", request=QuestionUpdateSerializer),
+    partial_update=extend_schema(summary="Partial update a question", request=QuestionUpdateSerializer),
+    destroy=extend_schema(summary="Delete a question"),
+)
+class QuestionDetail(RetrieveUpdateDestroyAPIView):
 
-    serializer_class = QuestionSerializer
     queryset = Question.objects.all()
     authentication_classes = [JWTAuthentication]
-    permission_classes = [ReadOnly | (IsAuthenticated & IsOwner)]
+    permission_classes = [ReadOnly | IsOwner | IsStaff]
+    
+    def get_serializer_class(self):
+        if self.request.method in ["PUT", "PATCH"]:
+            return QuestionUpdateSerializer
 
-    def get_object(self, question_id):
-        '''
-        Helper method to get the object with given question_id
-        '''
-        try:
-            return self.get_queryset().get(id=question_id)
-        except Question.DoesNotExist:
-            return None
-
-    # 3. Retrieve
-    def get(self, request, question_id, *args, **kwargs):
-        '''
-        Retrieves the question with the given question_id if exists
-        '''
-        question_instance = self.get_object(question_id)
-        if not question_instance:
-            return Response(
-                {"res": "Object with question id does not exist"},
-                status=status.HTTP_400_BAD_REQUEST
-            )
-
-        serializer = self.get_serializer(question_instance)
-        return Response(serializer.data, status=status.HTTP_200_OK)
-
-    # 4. Update
-    @extend_schema(
-        request=QuestionInputSerializer,
-    )
-    def put(self, request, question_id, *args, **kwargs):
-        '''
-        Updates the question with given question_id if exists
-        '''
-        question_instance = self.get_object(question_id)
-        if not question_instance:
-            return Response(
-                {"res": "Object with question id does not exists"}, 
-                status=status.HTTP_400_BAD_REQUEST
-            )
-        data = {
-            'title': request.data.get('title'), 
-            'body': request.data.get('body'), 
-            'user': question_instance.user.pk,
-        }
-        serializer = self.get_serializer(instance = question_instance, data=data, partial = True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_200_OK)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-    # 5. Delete
-    def delete(self, request, question_id, *args, **kwargs):
-        '''
-        Deletes the question with given question_id if exists
-        '''
-        question_instance = self.get_object(question_id)
-        if not question_instance:
-            return Response(
-                {"res": "Object with question id does not exists"}, 
-                status=status.HTTP_400_BAD_REQUEST
-            )
-        question_instance.delete()
-        return Response(
-            {"res": "Object deleted!"},
-            status=status.HTTP_200_OK
-        )
+        return QuestionReadSerializer
