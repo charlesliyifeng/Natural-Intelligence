@@ -62,7 +62,7 @@ const Home: React.FC = () => {
                     value={enteredText}
                     onChange={(e) => setEnteredText(e.target.value)}
                     multiline
-                    sx={{ width: "40ch" }}
+                    sx={{ width: "80ch" }}
                 />
                 <Button color="primary" endIcon={<SendIcon />} onClick={handleEnterClick}></Button>
             </Box>
