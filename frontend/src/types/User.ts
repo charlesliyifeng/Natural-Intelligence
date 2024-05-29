@@ -11,3 +11,12 @@ export function newUser(userID = -1, name = ""): User {
 
     return newUser;
 }
+
+export type UserDetails = {
+    id: number;
+    name: string;
+    email: string;
+    password: string;
+    createdAt: string;
+    updatedAt: string;
+};

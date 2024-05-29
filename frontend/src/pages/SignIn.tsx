@@ -1,6 +1,7 @@
 import UserContext from "../contexts/UserContext";
+import { signinUser } from "../lib/api/user";
 import React, { useState, useContext } from "react";
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
@@ -11,12 +12,16 @@ const SignIn: React.FC = () => {
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
 
-    const handleSignIn = () => {
-        // sign-in stufff to be updated
-        const user = { id: 1, username: "Handsome" };
-        setUser(user);
-        navigate("/");
+    const handleSignIn = async () => {
+        try {
+            const user = await signinUser({ email, password });
+            setUser(user);
+            navigate("/");
+        } catch (err) {
+            setError("Failed to sign in, please try again.");
+        }
     };
 
     const handleSignUpNavigation = () => {
@@ -28,31 +33,72 @@ const SignIn: React.FC = () => {
     };
 
     return (
-        <Box display="flex" flexDirection="column" alignItems="center" justifyContent="center" height="100vh">
-            <Typography variant="h4" marginBottom={3}>
-                Sign In
+        <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+            justifyContent="center"
+            height="100vh"
+            sx={{ bgcolor: "#E9FAFF" }}
+        >
+            <Typography
+                variant="h3"
+                color="Primary"
+                marginBottom={2}
+                sx={{
+                    textShadow: `
+                1px 1px 1px rgba(0, 0, 0, 0.1),
+                2px 2px 2px rgba(0, 0, 0, 0.2),
+                3px 3px 3px rgba(0, 0, 0, 0.3)`,
+                }}
+            >
+                <b>Sign In</b>
             </Typography>
-            <TextField
-                label="Email"
-                variant="outlined"
-                fullWidth
-                margin="normal"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-            <TextField
-                label="Password"
-                variant="outlined"
-                type="password"
-                fullWidth
-                margin="normal"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-            />
-            <Button variant="contained" color="primary" endIcon={<SendIcon />} onClick={handleSignIn}>
+            <body color="Secondary">No account? Sign up now to enjoy a personalised experince.</body>
+            {error && (
+                <Typography color="error" marginBottom={2}>
+                    {error}
+                </Typography>
+            )}
+            <Stack
+                sx={{
+                    width: "30ch",
+                    marginTop: 3,
+                }}
+            >
+                <TextField
+                    required
+                    label="Email"
+                    variant="outlined"
+                    fullWidth
+                    margin="normal"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                />
+                <TextField
+                    required
+                    label="Password"
+                    variant="outlined"
+                    type="password"
+                    fullWidth
+                    margin="normal"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                />
+            </Stack>
+            <Button
+                size="medium"
+                variant="contained"
+                color="primary"
+                endIcon={<SendIcon />}
+                onClick={handleSignIn}
+                sx={{ marginTop: 3 }}
+                disabled={!email || !password}
+            >
                 Sign In
             </Button>
             <Button
+                size="medium"
                 variant="outlined"
                 color="secondary"
                 endIcon={<AppRegistrationIcon />}
@@ -62,11 +108,12 @@ const SignIn: React.FC = () => {
                 Sign Up
             </Button>
             <Button
+                size="large"
                 variant="text"
                 color="secondary"
                 endIcon={<HomeIcon />}
                 onClick={handleGoBackHome}
-                sx={{ marginTop: 2 }}
+                sx={{ marginTop: 20 }}
             >
                 Home
             </Button>
