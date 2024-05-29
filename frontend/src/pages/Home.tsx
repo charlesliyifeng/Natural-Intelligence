@@ -24,6 +24,10 @@ const Home: React.FC = () => {
         navigate("/signin");
     };
 
+    const handleProfileClick = () => {
+        navigate("/profile");
+    };
+
     return (
         <Box
             display="flex"
@@ -34,11 +38,11 @@ const Home: React.FC = () => {
             paddingTop={10}
             sx={{ bgcolor: "#F9FEFF" }}
         >
-            <img src={Logo} alt="Logo" style={{ width: "330px", height: "auto", marginBottom: 10 }} />
+            <img src={Logo} alt="Logo" style={{ width: "300px", height: "auto", marginBottom: 10 }} />
             <Typography
                 variant="h5"
                 marginBottom={3}
-                sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "#0979CC" }}
+                sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "primary.main" }}
             >
                 Unlock your potential here, where learning and collaboration go hand in hand
             </Typography>
@@ -46,7 +50,7 @@ const Home: React.FC = () => {
                 <Typography
                     variant="h6"
                     marginBottom={3}
-                    sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "#0979CC" }}
+                    sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "secondary.main" }}
                 >
                     Welcome, {user.username}
                 </Typography>
@@ -66,7 +70,16 @@ const Home: React.FC = () => {
                 <Button variant="contained" color="secondary" endIcon={<ForumIcon />} onClick={handleForumClick}>
                     Go to Forum
                 </Button>
-                {!user.username && (
+                {user.username ? (
+                    <Button
+                        variant="text"
+                        color="primary"
+                        endIcon={<AppRegistrationIcon />}
+                        onClick={handleProfileClick}
+                    >
+                        My Profile
+                    </Button>
+                ) : (
                     <Button
                         variant="contained"
                         color="primary"

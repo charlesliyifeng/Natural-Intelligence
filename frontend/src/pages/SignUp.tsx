@@ -1,9 +1,10 @@
 import UserContext from "../contexts/UserContext";
 import { createUser, signinUser } from "../lib/api/user";
 import React, { useState, useContext } from "react";
-import { Box, Button, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useNavigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
@@ -26,7 +27,7 @@ const SignUp: React.FC = () => {
             await createUser({ email, username, password });
             const user = await signinUser({ email, password });
             setUser(user);
-            navigate("/");
+            navigate("/SignIn");
         } catch (err) {
             setError("Failed to sign up, please try again.");
         }
@@ -34,6 +35,10 @@ const SignUp: React.FC = () => {
 
     const handleGoBackHome = () => {
         navigate("/");
+    };
+
+    const handleGoSignin = () => {
+        navigate("/SignIn");
     };
 
     return (
@@ -45,7 +50,20 @@ const SignUp: React.FC = () => {
             height="100vh"
             sx={{ bgcolor: "#E9FAFF" }}
         >
-            <Typography variant="h3" color="" marginBottom={2}>
+            <IconButton onClick={handleGoSignin} sx={{ position: "absolute", top: 20, left: 20 }}>
+                <ArrowBackIcon />
+            </IconButton>
+            <Typography
+                variant="h3"
+                color=""
+                marginBottom={2}
+                sx={{
+                    textShadow: `
+                1px 1px 1px rgba(0, 0, 0, 0.1),
+                2px 2px 2px rgba(0, 0, 0, 0.2),
+                3px 3px 3px rgba(0, 0, 0, 0.3)`,
+                }}
+            >
                 <b>Sign Up</b>
             </Typography>
             {error && (

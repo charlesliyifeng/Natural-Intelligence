@@ -41,10 +41,20 @@ const SignIn: React.FC = () => {
             height="100vh"
             sx={{ bgcolor: "#E9FAFF" }}
         >
-            <Typography variant="h3" color="Primary" marginBottom={2}>
+            <Typography
+                variant="h3"
+                color="Primary"
+                marginBottom={2}
+                sx={{
+                    textShadow: `
+                1px 1px 1px rgba(0, 0, 0, 0.1),
+                2px 2px 2px rgba(0, 0, 0, 0.2),
+                3px 3px 3px rgba(0, 0, 0, 0.3)`,
+                }}
+            >
                 <b>Sign In</b>
             </Typography>
-            <body color="Secondary">No account? Sign up now to have a personalised experince.</body>
+            <body color="Secondary">No account? Sign up now to enjoy a personalised experince.</body>
             {error && (
                 <Typography color="error" marginBottom={2}>
                     {error}

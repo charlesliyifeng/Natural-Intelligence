@@ -5,6 +5,7 @@ import Forum from "./pages/Forum";
 import Solution from "./pages/Solution";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
+import Profile from "./pages/Profile";
 import ForumPageLayout from "./templates/ForumPageLayout";
 import { blue, orange } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
@@ -27,6 +28,7 @@ const App: React.FC = () => {
                 <Route index element={<Home />} />
                 <Route path="signin" element={<SignIn />} />
                 <Route path="signup" element={<SignUp />} />
+                <Route path="profile" element={<Profile />} />
                 <Route path="forum" element={<ForumPageLayout />}>
                     <Route index element={<Forum />} />
                 </Route>
