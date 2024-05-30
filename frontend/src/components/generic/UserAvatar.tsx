@@ -59,7 +59,10 @@ const UserAvatar: React.FC<UserAvatarProps> = ({ user, size }) => {
     const navigate = useNavigate();
 
     function handleAvatarClick() {
+        /*
         navigate(`/user/${user.id}`);
+        */
+        navigate(`/profile`);
     }
 
     // get initial of name

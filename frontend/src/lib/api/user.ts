@@ -13,6 +13,17 @@ interface SignupData {
     password: string;
 }
 
+interface UpdateUserData {
+    id: number;
+    username?: string;
+    email?: string;
+    description?: string;
+    education?: string;
+    gender?: string;
+    age?: number;
+    hobby?: string;
+}
+
 // Get current user
 export async function getCurrentUser(): Promise<User> {
     const response = await api.get("auth/users/me/");
@@ -32,9 +43,17 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
     return getCurrentUser();
 }
 
-//
+// Update user's information
+export async function updateUser(data: UpdateUserData): Promise<User> {
+    //assuming backend api end point available in such formats?
+    const response = await api.put(`/users/${data.id}`, data);
+    return response.data;
+}
+
+//check user email
 export async function checkEmailExists(email: string): Promise<boolean> {
     try {
+        //assuming backend endpoint availabe
         const response = await api.get(`auth/check-email/${email}`);
         return response.data.exists;
     } catch (error) {

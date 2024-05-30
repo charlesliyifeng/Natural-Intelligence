@@ -76,7 +76,7 @@ const SignupButton: React.FC = () => {
 const TopBarOptions: React.FC = () => {
     const { user, setUser } = useContext(UserContext);
 
-    if (user.username === "") {
+    if (user.id === -1) {
         // display signin and signup if not signed in
         return (
             <Stack direction={"row"} spacing={1}>
