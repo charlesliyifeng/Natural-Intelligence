@@ -1,6 +1,6 @@
 import api from "./api";
 import { User } from "../../types/User";
-import { Tokens, TokenManager } from "../helpers/tokenManager";
+import { Tokens, TokenManager } from "../helpers/TokenManager";
 
 interface SigninData {
     email: string;

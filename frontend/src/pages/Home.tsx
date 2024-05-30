@@ -19,18 +19,6 @@ const Home: React.FC = () => {
         navigate("/solution", { state: { enteredText } });
     };
 
-    const handleForumClick = () => {
-        navigate("/forum");
-    };
-
-    const handleSignInClick = () => {
-        navigate("/signin");
-    };
-
-    const handleProfileClick = () => {
-        navigate("/profile");
-    };
-
     return (
         <Box
             display="flex"
@@ -73,7 +61,12 @@ const Home: React.FC = () => {
                 <Button color="primary" endIcon={<SendIcon />} onClick={handleEnterClick}></Button>
             </Box>
             <Box display="flex" flexDirection="column" gap={2}>
-                <Button variant="contained" color="secondary" endIcon={<ForumIcon />} onClick={handleForumClick}>
+                <Button
+                    variant="contained"
+                    color="secondary"
+                    endIcon={<ForumIcon />}
+                    onClick={() => navigate("/forum")}
+                >
                     Go to Forum
                 </Button>
                 {user.id !== -1 ? (
@@ -91,7 +84,6 @@ const Home: React.FC = () => {
                             size="small"
                             color="inherit"
                             endIcon={<ExitToAppIcon />}
-                            onClick={() => SignoutButton}
                         >
                             Sign Out
                         </Button>
@@ -101,7 +93,7 @@ const Home: React.FC = () => {
                         variant="contained"
                         color="primary"
                         endIcon={<AppRegistrationIcon />}
-                        onClick={handleSignInClick}
+                        onClick={() => navigate("/signin")}
                     >
                         Sign In
                     </Button>
