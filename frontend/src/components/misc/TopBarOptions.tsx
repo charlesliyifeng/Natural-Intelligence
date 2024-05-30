@@ -1,7 +1,6 @@
 import UserAvatar from "../generic/UserAvatar";
 import UserContext from "../../contexts/UserContext";
 import { User, newUser } from "../../types/User";
-
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { styled } from "@mui/material/styles";
@@ -38,7 +37,7 @@ const SigninButton: React.FC = () => {
 };
 
 // props for sign out button
-type SignoutButtonProps = {
+export type SignoutButtonProps = {
     user: User;
     setUser: React.Dispatch<React.SetStateAction<User>>;
 };
@@ -77,7 +76,7 @@ const SignupButton: React.FC = () => {
 const TopBarOptions: React.FC = () => {
     const { user, setUser } = useContext(UserContext);
 
-    if (user.id === -1) {
+    if (user.username === "") {
         // display signin and signup if not signed in
         return (
             <Stack direction={"row"} spacing={1}>
