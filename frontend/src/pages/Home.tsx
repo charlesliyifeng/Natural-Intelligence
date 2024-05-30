@@ -82,7 +82,16 @@ const Home: React.FC = () => {
                             Sign Out
                         </Button>
                     </Box>
-                ) : null}
+                ) : (
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        endIcon={<AppRegistrationIcon />}
+                        onClick={() => navigate("/signin")}
+                    >
+                        Sign In
+                    </Button>
+                )}
             </Box>
         </Box>
     );
