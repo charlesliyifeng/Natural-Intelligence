@@ -16,13 +16,24 @@ const SignUp: React.FC = () => {
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
 
+    const validatePassword = (password: string) => {
+        const lengthValid = password.length >= 8;
+        const hasLetters = /[a-zA-Z]/.test(password);
+        const hasNumbers = /[0-9]/.test(password);
+        return lengthValid && hasLetters && hasNumbers;
+    };
+
     const handleSignUp = async () => {
-        /*
+        if (!validatePassword(password)) {
+            setError("Password must be at least 8 characters long and include both letters and numbers.");
+            return;
+        }
+
         if (password !== confirmPassword) {
             setError("Passwords do not match.");
             return;
         }
-        */
+
         try {
             await createUser({ email, username, password });
             const user = await signinUser({ email, password });
@@ -102,7 +113,16 @@ const SignUp: React.FC = () => {
                     fullWidth
                     margin="normal"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (!validatePassword(e.target.value)) {
+                            setError(
+                                "Password must be at least 8 characters long and include both letters and numbers.",
+                            );
+                        } else {
+                            setError("");
+                        }
+                    }}
                 />
                 <TextField
                     required
@@ -116,6 +136,12 @@ const SignUp: React.FC = () => {
                         setConfirmPassword(e.target.value);
                         if (password !== e.target.value) {
                             setError("Passwords do not match.");
+                        } else if (!validatePassword(password)) {
+                            setError(
+                                "Password must be at least 8 characters long and include at least 1 letter and 1 number.",
+                            );
+                        } else {
+                            setError("");
                         }
                     }}
                 />
