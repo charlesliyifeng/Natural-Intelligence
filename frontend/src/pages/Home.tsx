@@ -1,9 +1,12 @@
 import Logo from "../assets/Logo.png";
 import UserContext from "../contexts/UserContext";
+import UserAvatar from "../components/generic/UserAvatar";
+import { SignoutButton } from "../components/misc/TopBarOptions";
 import React, { useState, useContext } from "react";
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Stack, Box, Button, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import ForumIcon from "@mui/icons-material/Forum";
+import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
 import { useNavigate } from "react-router-dom";
 
@@ -27,22 +30,25 @@ const Home: React.FC = () => {
             sx={{ bgcolor: "#F9FEFF" }}
         >
             <img src={Logo} alt="Logo" style={{ width: "300px", height: "auto", marginBottom: 10 }} />
-            <Typography
-                variant="h6"
-                marginBottom={3}
-                sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "primary.main" }}
-            >
-                Unlock your potential here, where learning and collaboration go hand in hand
-            </Typography>
-            {user.username ? (
+            {user.id !== -1 ? (
+                <Stack direction="row" alignItems="center" spacing={1} marginBottom={3}>
+                    <Typography
+                        variant="h6"
+                        sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "secondary.main" }}
+                    >
+                        Welcome, {user.username}
+                    </Typography>
+                    <UserAvatar user={user} size={20} />
+                </Stack>
+            ) : (
                 <Typography
-                    variant="h6"
+                    variant="h5"
                     marginBottom={3}
-                    sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "secondary.main" }}
+                    sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "primary.main" }}
                 >
-                    Welcome, {user.username}
+                    Unlock your potential here, where learning and collaboration go hand in hand
                 </Typography>
-            ) : null}
+            )}
             <Box display="flex" sx={{ gap: 1, marginLeft: 8, marginBottom: 5 }}>
                 <TextField
                     label="Enter your question here"
@@ -63,15 +69,25 @@ const Home: React.FC = () => {
                 >
                     Go to Forum
                 </Button>
-                {user.username ? (
-                    <Button
-                        variant="text"
-                        color="primary"
-                        endIcon={<AppRegistrationIcon />}
-                        onClick={() => navigate("/profile")}
-                    >
-                        My Profile
-                    </Button>
+                {user.id !== -1 ? (
+                    <Box display="flex" flexDirection="column" gap={2}>
+                        <Button
+                            variant="outlined"
+                            color="primary"
+                            endIcon={<AppRegistrationIcon />}
+                            onClick={handleProfileClick}
+                        >
+                            My Profile
+                        </Button>
+                        <Button
+                            variant="text"
+                            size="small"
+                            color="inherit"
+                            endIcon={<ExitToAppIcon />}
+                        >
+                            Sign Out
+                        </Button>
+                    </Box>
                 ) : (
                     <Button
                         variant="contained"
