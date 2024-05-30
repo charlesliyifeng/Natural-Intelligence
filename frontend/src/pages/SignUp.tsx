@@ -1,5 +1,6 @@
 import { createUser } from "../lib/api/user";
 import React, { useState } from "react";
+
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -14,13 +15,31 @@ const SignUp: React.FC = () => {
     const [username, setUsername] = useState("");
     const [error, setError] = useState("");
 
+    const validatePassword = (password: string) => {
+        const lengthValid = password.length >= 8;
+        const hasLetters = /[a-zA-Z]/.test(password);
+        const hasNumbers = /[0-9]/.test(password);
+        return lengthValid && hasLetters && hasNumbers;
+    };
+
     const handleSignUp = async () => {
+
+        if (!validatePassword(password)) {
+            setError("Password must be at least 8 characters long and include both letters and numbers.");
+            return;
+        }
+
         if (password !== confirmPassword) {
             setError("Passwords do not match.");
             return;
         }
 
         try {
+            const emailExistance = await checkEmailExists(email);
+            if (emailExistance) {
+                setError("Email is already registered. Please use a different email to sign up.");
+                return;
+            }
             await createUser({ email, username, password });
             navigate("/SignIn");
         } catch (err) {
@@ -29,10 +48,6 @@ const SignUp: React.FC = () => {
             // TODO: add custom error messages
             setError("Failed to sign up, please try again.");
         }
-    };
-
-    const handleGoSignin = () => {
-        navigate("/SignIn");
     };
 
     return (
@@ -44,7 +59,7 @@ const SignUp: React.FC = () => {
             height="100vh"
             sx={{ bgcolor: "#E9FAFF" }}
         >
-            <IconButton onClick={handleGoSignin} sx={{ position: "absolute", top: 20, left: 20 }}>
+            <IconButton onClick={() => navigate("/SignIn")} sx={{ position: "absolute", top: 20, left: 20 }}>
                 <ArrowBackIcon />
             </IconButton>
             <Typography
@@ -96,7 +111,9 @@ const SignUp: React.FC = () => {
                     fullWidth
                     margin="normal"
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                        setPassword(e.target.value);
+                    }}
                 />
                 <TextField
                     required
