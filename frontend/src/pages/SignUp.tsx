@@ -23,7 +23,6 @@ const SignUp: React.FC = () => {
     };
 
     const handleSignUp = async () => {
-
         if (!validatePassword(password)) {
             setError("Password must be at least 8 characters long and include both letters and numbers.");
             return;
@@ -35,11 +34,6 @@ const SignUp: React.FC = () => {
         }
 
         try {
-            const emailExistance = await checkEmailExists(email);
-            if (emailExistance) {
-                setError("Email is already registered. Please use a different email to sign up.");
-                return;
-            }
             await createUser({ email, username, password });
             navigate("/SignIn");
         } catch (err) {

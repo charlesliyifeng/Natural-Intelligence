@@ -13,6 +13,7 @@ interface SignupData {
     password: string;
 }
 
+/*
 interface UpdateUserData {
     id: number;
     username?: string;
@@ -22,7 +23,7 @@ interface UpdateUserData {
     gender?: string;
     age?: number;
     hobby?: string;
-}
+}*/
 
 // Get current user
 export async function getCurrentUser(): Promise<User> {
@@ -43,6 +44,7 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
     return getCurrentUser();
 }
 
+/*
 // Update user's information
 export async function updateUser(data: UpdateUserData): Promise<User> {
     //assuming backend api end point available in such formats?
@@ -60,6 +62,7 @@ export async function checkEmailExists(email: string): Promise<boolean> {
         throw new Error("Failed to check this email.");
     }
 }
+*/
 
 // Get new tokens
 async function getTokens(data: SigninData): Promise<Tokens> {

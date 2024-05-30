@@ -1,7 +1,6 @@
 import Logo from "../assets/Logo.png";
 import UserContext from "../contexts/UserContext";
 import UserAvatar from "../components/generic/UserAvatar";
-import { SignoutButton } from "../components/misc/TopBarOptions";
 import React, { useState, useContext } from "react";
 import { Stack, Box, Button, TextField, Typography } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
@@ -75,29 +74,15 @@ const Home: React.FC = () => {
                             variant="outlined"
                             color="primary"
                             endIcon={<AppRegistrationIcon />}
-                            onClick={handleProfileClick}
+                            onClick={() => navigate("/profile")}
                         >
                             My Profile
                         </Button>
-                        <Button
-                            variant="text"
-                            size="small"
-                            color="inherit"
-                            endIcon={<ExitToAppIcon />}
-                        >
+                        <Button variant="text" size="small" color="inherit" endIcon={<ExitToAppIcon />}>
                             Sign Out
                         </Button>
                     </Box>
-                ) : (
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        endIcon={<AppRegistrationIcon />}
-                        onClick={() => navigate("/signin")}
-                    >
-                        Sign In
-                    </Button>
-                )}
+                ) : null}
             </Box>
         </Box>
     );
