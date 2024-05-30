@@ -16,18 +16,6 @@ const Home: React.FC = () => {
         navigate("/solution", { state: { enteredText } });
     };
 
-    const handleForumClick = () => {
-        navigate("/forum");
-    };
-
-    const handleSignInClick = () => {
-        navigate("/signin");
-    };
-
-    const handleProfileClick = () => {
-        navigate("/profile");
-    };
-
     return (
         <Box
             display="flex"
@@ -40,7 +28,7 @@ const Home: React.FC = () => {
         >
             <img src={Logo} alt="Logo" style={{ width: "300px", height: "auto", marginBottom: 10 }} />
             <Typography
-                variant="h5"
+                variant="h6"
                 marginBottom={3}
                 sx={{ fontFamily: "Georgia", fontWeight: "bold", fontStyle: "italic", color: "primary.main" }}
             >
@@ -67,7 +55,12 @@ const Home: React.FC = () => {
                 <Button color="primary" endIcon={<SendIcon />} onClick={handleEnterClick}></Button>
             </Box>
             <Box display="flex" flexDirection="column" gap={2}>
-                <Button variant="contained" color="secondary" endIcon={<ForumIcon />} onClick={handleForumClick}>
+                <Button
+                    variant="contained"
+                    color="secondary"
+                    endIcon={<ForumIcon />}
+                    onClick={() => navigate("/forum")}
+                >
                     Go to Forum
                 </Button>
                 {user.username ? (
@@ -75,7 +68,7 @@ const Home: React.FC = () => {
                         variant="text"
                         color="primary"
                         endIcon={<AppRegistrationIcon />}
-                        onClick={handleProfileClick}
+                        onClick={() => navigate("/profile")}
                     >
                         My Profile
                     </Button>
@@ -84,7 +77,7 @@ const Home: React.FC = () => {
                         variant="contained"
                         color="primary"
                         endIcon={<AppRegistrationIcon />}
-                        onClick={handleSignInClick}
+                        onClick={() => navigate("/signin")}
                     >
                         Sign In
                     </Button>

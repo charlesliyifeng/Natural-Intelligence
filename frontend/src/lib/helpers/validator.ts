@@ -1,4 +1,3 @@
-
 function validatePassword(password: string): string[] {
     // return list of errors, returns empty list if password is valid
     const errors: string[] = [];
