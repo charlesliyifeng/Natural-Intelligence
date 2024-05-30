@@ -20,16 +20,11 @@ const SignIn: React.FC = () => {
             setUser(user);
             navigate("/");
         } catch (err) {
+            console.log(err);
+
+            // TODO: add custom error messages
             setError("Failed to sign in, please try again.");
         }
-    };
-
-    const handleSignUpNavigation = () => {
-        navigate("/signup");
-    };
-
-    const handleGoBackHome = () => {
-        navigate("/");
     };
 
     return (
@@ -54,7 +49,7 @@ const SignIn: React.FC = () => {
             >
                 <b>Sign In</b>
             </Typography>
-            <body color="Secondary">No account? Sign up now to enjoy a personalised experince.</body>
+            <p color="Secondary">No account? Sign up now to enjoy a personalised experince.</p>
             {error && (
                 <Typography color="error" marginBottom={2}>
                     {error}
@@ -86,6 +81,8 @@ const SignIn: React.FC = () => {
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </Stack>
+            {/* TODO: add remember me checkbox */}
+            {/* TODO: add forgot password link */}
             <Button
                 size="medium"
                 variant="contained"
@@ -102,7 +99,7 @@ const SignIn: React.FC = () => {
                 variant="outlined"
                 color="secondary"
                 endIcon={<AppRegistrationIcon />}
-                onClick={handleSignUpNavigation}
+                onClick={() => navigate("/signup")}
                 sx={{ marginTop: 2 }}
             >
                 Sign Up
@@ -112,7 +109,7 @@ const SignIn: React.FC = () => {
                 variant="text"
                 color="secondary"
                 endIcon={<HomeIcon />}
-                onClick={handleGoBackHome}
+                onClick={() => navigate("/")}
                 sx={{ marginTop: 20 }}
             >
                 Home

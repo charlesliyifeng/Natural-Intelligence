@@ -1,6 +1,6 @@
-import UserContext from "../contexts/UserContext";
-import { createUser, signinUser, checkEmailExists } from "../lib/api/user";
-import React, { useState, useContext } from "react";
+import { createUser } from "../lib/api/user";
+import React, { useState } from "react";
+
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -8,7 +8,6 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useNavigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
-    const { setUser } = useContext(UserContext);
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -24,6 +23,7 @@ const SignUp: React.FC = () => {
     };
 
     const handleSignUp = async () => {
+
         if (!validatePassword(password)) {
             setError("Password must be at least 8 characters long and include both letters and numbers.");
             return;
@@ -41,20 +41,13 @@ const SignUp: React.FC = () => {
                 return;
             }
             await createUser({ email, username, password });
-            const user = await signinUser({ email, password });
-            setUser(user);
             navigate("/SignIn");
         } catch (err) {
+            console.log(err);
+
+            // TODO: add custom error messages
             setError("Failed to sign up, please try again.");
         }
-    };
-
-    const handleGoBackHome = () => {
-        navigate("/");
-    };
-
-    const handleGoSignin = () => {
-        navigate("/SignIn");
     };
 
     return (
@@ -66,7 +59,7 @@ const SignUp: React.FC = () => {
             height="100vh"
             sx={{ bgcolor: "#E9FAFF" }}
         >
-            <IconButton onClick={handleGoSignin} sx={{ position: "absolute", top: 20, left: 20 }}>
+            <IconButton onClick={() => navigate("/SignIn")} sx={{ position: "absolute", top: 20, left: 20 }}>
                 <ArrowBackIcon />
             </IconButton>
             <Typography
@@ -120,13 +113,6 @@ const SignUp: React.FC = () => {
                     value={password}
                     onChange={(e) => {
                         setPassword(e.target.value);
-                        if (!validatePassword(e.target.value)) {
-                            setError(
-                                "Password must be at least 8 characters long and include both letters and numbers.",
-                            );
-                        } else {
-                            setError("");
-                        }
                     }}
                 />
                 <TextField
@@ -139,15 +125,6 @@ const SignUp: React.FC = () => {
                     value={confirmPassword}
                     onChange={(e) => {
                         setConfirmPassword(e.target.value);
-                        if (password !== e.target.value) {
-                            setError("Passwords do not match.");
-                        } else if (!validatePassword(password)) {
-                            setError(
-                                "Password must be at least 8 characters long and include at least 1 letter and 1 number.",
-                            );
-                        } else {
-                            setError("");
-                        }
                     }}
                 />
             </Stack>
@@ -165,7 +142,7 @@ const SignUp: React.FC = () => {
                 variant="text"
                 color="secondary"
                 endIcon={<HomeIcon />}
-                onClick={handleGoBackHome}
+                onClick={() => navigate("/")}
                 size="large"
                 sx={{ marginTop: 20 }}
             >
