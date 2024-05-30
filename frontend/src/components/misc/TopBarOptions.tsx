@@ -43,7 +43,7 @@ type SignoutButtonProps = {
     setUser: React.Dispatch<React.SetStateAction<User>>;
 };
 
-const SignoutButton: React.FC<SignoutButtonProps> = ({ user, setUser }) => {
+export const SignoutButton: React.FC<SignoutButtonProps> = ({ user, setUser }) => {
     const navigate = useNavigate();
 
     async function handleButton() {

@@ -32,6 +32,16 @@ export async function signinUser(data: SigninData, remember = false): Promise<Us
     return getCurrentUser();
 }
 
+//
+export async function checkEmailExists(email: string): Promise<boolean> {
+    try {
+        const response = await api.get(`auth/check-email/${email}`);
+        return response.data.exists;
+    } catch (error) {
+        throw new Error("Failed to check this email.");
+    }
+}
+
 // Get new tokens
 async function getTokens(data: SigninData): Promise<Tokens> {
     const response = await api.post("auth/jwt/create/", data);

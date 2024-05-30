@@ -1,5 +1,5 @@
 import UserContext from "../contexts/UserContext";
-import { createUser, signinUser } from "../lib/api/user";
+import { createUser, signinUser, checkEmailExists } from "../lib/api/user";
 import React, { useState, useContext } from "react";
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
@@ -35,6 +35,11 @@ const SignUp: React.FC = () => {
         }
 
         try {
+            const emailExistance = await checkEmailExists(email);
+            if (emailExistance) {
+                setError("Email is already registered. Please use a different email to sign up.");
+                return;
+            }
             await createUser({ email, username, password });
             const user = await signinUser({ email, password });
             setUser(user);
