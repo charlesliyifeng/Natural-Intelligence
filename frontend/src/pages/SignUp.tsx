@@ -128,7 +128,7 @@ const SignUp: React.FC = () => {
                 endIcon={<SendIcon />}
                 onClick={handleSignUp}
                 sx={{ marginTop: 2 }}
-                disabled={!email || !username || !password || password !== confirmPassword}
+                disabled={!email || !username || !password || !confirmPassword}
             >
                 Sign Up
             </Button>
