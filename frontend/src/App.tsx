@@ -7,10 +7,12 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 import ForumPageLayout from "./templates/ForumPageLayout";
+import { getCurrentUser } from "./lib/api/user";
+
 import { blue, orange } from "@mui/material/colors";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import { createBrowserRouter, RouterProvider, Route, createRoutesFromElements } from "react-router-dom";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const theme = createTheme({
     palette: {
@@ -21,6 +23,20 @@ const theme = createTheme({
 
 const App: React.FC = () => {
     const [user, setUser] = useState<User>(newUser());
+
+    useEffect(() => {
+        // check if user is already signed in
+        const loadUser = async () => {
+            try {
+                const user = await getCurrentUser();
+                setUser(user);
+            } catch (error) {
+                console.error(error);
+            }
+        };
+
+        loadUser();
+    }, []);
 
     const router = createBrowserRouter(
         createRoutesFromElements(

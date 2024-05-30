@@ -11,16 +11,16 @@ import React from "react";
 
 interface MyDrawerProps extends DrawerProps {
     open?: boolean;
-    drawerWidth: number;
+    width: number;
 }
 
 const Drawer = styled(MuiDrawer, {
     shouldForwardProp: (prop) => prop !== "open",
-})<MyDrawerProps>(({ theme, open, drawerWidth }) => ({
+})<MyDrawerProps>(({ theme, open, width }) => ({
     "& .MuiDrawer-paper": {
         position: "relative",
         whiteSpace: "nowrap",
-        width: drawerWidth,
+        width: width,
         transition: theme.transitions.create("width", {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.enteringScreen,
@@ -42,13 +42,13 @@ const Drawer = styled(MuiDrawer, {
 
 interface SideBarProps {
     toggleDrawer: () => void;
-    open?: boolean;
     drawerWidth: number;
+    open?: boolean;
 }
 
 const SideBar: React.FC<SideBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
     return (
-        <Drawer variant="permanent" open={open} drawerWidth={drawerWidth}>
+        <Drawer variant="permanent" open={open} width={drawerWidth}>
             <Toolbar
                 sx={{
                     display: "flex",

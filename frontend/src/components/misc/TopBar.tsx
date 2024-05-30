@@ -13,20 +13,20 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 
 interface AppBarProps extends muiAppBarProps {
     open?: boolean;
-    drawerWidth: number;
+    width: number;
 }
 
 const AppBar = styled(MuiAppBar, {
     shouldForwardProp: (prop) => prop !== "open",
-})<AppBarProps>(({ theme, open, drawerWidth }) => ({
+})<AppBarProps>(({ theme, open, width }) => ({
     zIndex: theme.zIndex.drawer + 1,
     transition: theme.transitions.create(["width", "margin"], {
         easing: theme.transitions.easing.sharp,
         duration: theme.transitions.duration.leavingScreen,
     }),
     ...(open && {
-        marginLeft: drawerWidth,
-        width: `calc(100% - ${drawerWidth}px)`,
+        marginLeft: width,
+        width: `calc(100% - ${width}px)`,
         transition: theme.transitions.create(["width", "margin"], {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.enteringScreen,
@@ -36,13 +36,12 @@ const AppBar = styled(MuiAppBar, {
 
 interface TopBarProps {
     toggleDrawer: () => void;
-    open?: boolean;
     drawerWidth: number;
+    open?: boolean;
 }
 
 const TopBar: React.FC<TopBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
-    // eslint-disable-next-line
-    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchParams] = useSearchParams();
     const q = searchParams.get("q") || "";
     const navigate = useNavigate();
 
@@ -51,7 +50,7 @@ const TopBar: React.FC<TopBarProps> = ({ toggleDrawer, open, drawerWidth }) => {
     }
 
     return (
-        <AppBar position="absolute" open={open} drawerWidth={drawerWidth}>
+        <AppBar position="absolute" open={open} width={drawerWidth}>
             <Toolbar
                 sx={{
                     pr: "24px", // keep right padding when drawer closed

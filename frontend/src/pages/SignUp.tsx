@@ -1,6 +1,5 @@
-import UserContext from "../contexts/UserContext";
-import { createUser, signinUser } from "../lib/api/user";
-import React, { useState, useContext } from "react";
+import { createUser } from "../lib/api/user";
+import React, { useState } from "react";
 import { Box, Button, Stack, TextField, Typography, IconButton } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import HomeIcon from "@mui/icons-material/Home";
@@ -8,7 +7,6 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useNavigate } from "react-router-dom";
 
 const SignUp: React.FC = () => {
-    const { setUser } = useContext(UserContext);
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -17,24 +15,20 @@ const SignUp: React.FC = () => {
     const [error, setError] = useState("");
 
     const handleSignUp = async () => {
-        /*
         if (password !== confirmPassword) {
             setError("Passwords do not match.");
             return;
         }
-        */
+
         try {
             await createUser({ email, username, password });
-            const user = await signinUser({ email, password });
-            setUser(user);
             navigate("/SignIn");
         } catch (err) {
+            console.log(err);
+
+            // TODO: add custom error messages
             setError("Failed to sign up, please try again.");
         }
-    };
-
-    const handleGoBackHome = () => {
-        navigate("/");
     };
 
     const handleGoSignin = () => {
@@ -114,9 +108,6 @@ const SignUp: React.FC = () => {
                     value={confirmPassword}
                     onChange={(e) => {
                         setConfirmPassword(e.target.value);
-                        if (password !== e.target.value) {
-                            setError("Passwords do not match.");
-                        }
                     }}
                 />
             </Stack>
@@ -134,7 +125,7 @@ const SignUp: React.FC = () => {
                 variant="text"
                 color="secondary"
                 endIcon={<HomeIcon />}
-                onClick={handleGoBackHome}
+                onClick={() => navigate("/")}
                 size="large"
                 sx={{ marginTop: 20 }}
             >

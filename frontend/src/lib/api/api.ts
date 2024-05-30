@@ -12,7 +12,7 @@ api.interceptors.request.use(
     (config) => {
         const token = TokenManager.getToken();
         if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
+            config.headers.Authorization = `JWT ${token}`;
         }
         return config;
     },
@@ -38,7 +38,7 @@ api.interceptors.response.use(
                 localStorage.setItem("token", token);
 
                 // Retry the original request with the new token
-                originalRequest.headers.Authorization = `Bearer ${token}`;
+                originalRequest.headers.Authorization = `JWT ${token}`;
                 return axios(originalRequest);
             } catch (error) {
                 // Handle refresh token error or redirect to login

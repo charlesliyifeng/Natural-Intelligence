@@ -1,6 +1,7 @@
 import UserAvatar from "../generic/UserAvatar";
 import UserContext from "../../contexts/UserContext";
 import { User, newUser } from "../../types/User";
+import { signoutUser } from "../../lib/api/user";
 
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
@@ -46,12 +47,11 @@ type SignoutButtonProps = {
 const SignoutButton: React.FC<SignoutButtonProps> = ({ user, setUser }) => {
     const navigate = useNavigate();
 
-    async function handleButton() {
+    function handleButton() {
         // sign out
         try {
-            //await deleteSession(user.id);
+            signoutUser();
             setUser(newUser());
-            //signout();
             console.log(user.id + " signed out");
             navigate("/");
         } catch (error) {
