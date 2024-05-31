@@ -1,0 +1,3 @@
+[submodule "NI-backend"]
+	path = NI-backend
+	url = ./NI-backend
