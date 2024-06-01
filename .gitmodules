@@ -1,6 +1,3 @@
 [submodule "NI-backend"]
 	path = NI-backend
 	url = https://github.com/charlesliyifeng/NI-backend
-[submodule "NI-frontend"]
-	path = NI-frontend
-	url = https://github.com/charlesliyifeng/NI-frontend
