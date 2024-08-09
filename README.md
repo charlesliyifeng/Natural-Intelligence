@@ -30,6 +30,9 @@ This project uses [MUI](https://mui.com/),
 
 This project was built using the following tutorials:
 - https://blog.theashishmaurya.me/handling-jwt-access-and-refresh-token-using-axios-in-react-app
+- https://medium.com/@m.moshek/streaming-llm-output-with-django-react-and-langchain-tutorial-2963275b4f9c
+- https://www.taniarascia.com/websockets-in-redux/
+- https://fatmali.medium.com/use-context-and-custom-hooks-to-share-user-state-across-your-react-app-ad7476baaf32
 
 ### Backend
 This project uses:
@@ -44,3 +47,5 @@ This project was built using the following tutorials:
 - https://testdriven.io/blog/drf-views-part-3/
 - https://www.yellowduck.be/posts/counting-hits-objects-django
 - https://evileg.com/en/post/246/
+- https://medium.com/@m.moshek/streaming-llm-output-with-django-react-and-langchain-tutorial-2963275b4f9c
+- https://dev.to/buurak/django-rest-framework-websocket-3pb6
